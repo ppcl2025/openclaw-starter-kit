@@ -1,0 +1,142 @@
+{
+  "_readme": "OpenClaw config template. Copy to ~/.openclaw/openclaw.json and fill in YOUR_* placeholders. Remove this _readme key.",
+
+  "agents": {
+    "defaults": {
+      "model": {
+        "primary": "anthropic/claude-sonnet-4-5",
+        "fallbacks": [
+          "anthropic/claude-opus-4-5"
+        ]
+      },
+      "models": {
+        "anthropic/claude-opus-4-5": { "alias": "opus" },
+        "anthropic/claude-sonnet-4-5": { "alias": "sonnet" }
+      },
+
+      "memorySearch": {
+        "enabled": true,
+        "sources": ["memory", "sessions"],
+        "experimental": {
+          "sessionMemory": true
+        },
+        "provider": "voyage",
+        "model": "voyage-4-large",
+        "fallback": "none",
+        "sync": {
+          "onSessionStart": true,
+          "watch": true,
+          "watchDebounceMs": 2000
+        },
+        "query": {
+          "hybrid": {
+            "enabled": true,
+            "vectorWeight": 0.7,
+            "textWeight": 0.3
+          }
+        }
+      },
+
+      "contextPruning": {
+        "mode": "cache-ttl",
+        "ttl": "6h",
+        "keepLastAssistants": 3
+      },
+
+      "compaction": {
+        "mode": "safeguard",
+        "memoryFlush": {
+          "enabled": true,
+          "prompt": "Distill this session to memory/YYYY-MM-DD.md. Focus on decisions, state changes, lessons, blockers. If nothing worth saving: NO_FLUSH",
+          "systemPrompt": "Extract only what is worth remembering long-term. No fluff. No redundancy."
+        }
+      },
+
+      "typingMode": "instant",
+
+      "heartbeat": {
+        "every": "1h"
+      },
+
+      "maxConcurrent": 4,
+      "subagents": {
+        "maxConcurrent": 8
+      }
+    }
+  },
+
+  "channels": {
+    "telegram": {
+      "enabled": true,
+      "botToken": "YOUR_TELEGRAM_BOT_TOKEN",
+      "dmPolicy": "allowlist",
+      "allowFrom": ["YOUR_TELEGRAM_USER_ID"],
+      "groupPolicy": "allowlist",
+      "groupAllowFrom": [],
+      "streaming": "partial"
+    }
+  },
+
+  "browser": {
+    "profiles": {
+      "openclaw": {
+        "cdpUrl": "http://127.0.0.1:9222"
+      }
+    }
+  },
+
+  "messages": {
+    "ackReactionScope": "group-mentions"
+  },
+
+  "commands": {
+    "native": "auto",
+    "nativeSkills": "auto",
+    "restart": true,
+    "ownerDisplay": "raw"
+  },
+
+  "gateway": {
+    "mode": "local",
+    "controlUi": {
+      "allowedOrigins": [
+        "http://localhost:18789",
+        "http://127.0.0.1:18789"
+      ]
+    }
+  },
+  "_tailscale_remote_access_options": {
+    "_note": "See README for full Tailscale setup. To enable remote access, replace the gateway block above with one of these:",
+    "option_b_tailscale_serve": {
+      "bind": "loopback",
+      "tailscale": { "mode": "serve" },
+      "auth": { "allowTailscale": true }
+    },
+    "option_c_tailnet_ip": {
+      "bind": "tailnet",
+      "auth": { "mode": "token", "token": "YOUR_STRONG_TOKEN_HERE" }
+    }
+  },
+
+  "plugins": {
+    "entries": {
+      "telegram": {
+        "enabled": true
+      },
+      "lossless-claw": {
+        "enabled": true
+      },
+      "tavily": {
+        "enabled": true,
+        "config": {
+          "webSearch": {
+            "apiKey": "YOUR_TAVILY_API_KEY"
+          }
+        }
+      }
+    },
+    "load": {
+      "paths": []
+    }
+  }
+}
