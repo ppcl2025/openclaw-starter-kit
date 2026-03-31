@@ -36,7 +36,7 @@ This is the same workspace structure used in a production daily-driver setup —
 ## Quick Install
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/openclaw-starter-kit.git
+git clone https://github.com/ppcl2025/openclaw-starter-kit.git
 cd openclaw-starter-kit
 ./install.sh
 ```
